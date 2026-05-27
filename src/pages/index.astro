@@ -1,17 +1,835 @@
 ---
-
+export const prerender = true;
+// Página convertida desde compra_ya_v2.html y ampliada con el diferenciador del Plan mensual.
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CompraYa – Courier B2B EE.UU. → Guatemala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0B1F3A;
+    --navy2:  #0E2848;
+    --teal:   #0D5C63;
+    --orange: #FF5C2B;
+    --amber:  #FFB830;
+    --green:  #1DB954;
+    --cream:  #FFF8F2;
+    --gray1:  #F4F6FA;
+    --gray2:  #E8ECF4;
+    --text:   #1A2940;
+    --muted:  #6B7A99;
+    --white:  #FFFFFF;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(11,31,58,.10);
+    --shadow-lg: 0 12px 48px rgba(11,31,58,.16);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.65; }
+
+  /* ── UTILITIES ── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; padding: 4px 14px; border-radius: 99px; }
+  .badge-orange { background: rgba(255,92,43,.12); color: var(--orange); }
+  .badge-green  { background: rgba(29,185,84,.12); color: #16a34a; }
+  .badge-navy   { background: rgba(11,31,58,.08); color: var(--navy); }
+  h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; line-height: 1.15; }
+  .section-eyebrow { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .section-title { font-size: clamp(28px,4vw,42px); font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+  .section-sub { font-size: 17px; color: var(--muted); max-width: 560px; line-height: 1.7; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; padding: 14px 28px; border-radius: 99px; text-decoration: none; transition: all .2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--orange); color: var(--white); box-shadow: 0 4px 20px rgba(255,92,43,.35); }
+  .btn-primary:hover { background: #e0451a; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,92,43,.4); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.35); }
+  .btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+  .btn-navy { background: var(--navy); color: var(--white); box-shadow: var(--shadow); }
+  .btn-navy:hover { background: var(--navy2); transform: translateY(-2px); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,31,58,.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon { width: 36px; height: 36px; background: var(--orange); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .nav-logo-text { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 20px; color: var(--white); }
+  .nav-logo-text span { color: var(--amber); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.7); text-decoration: none; transition: color .15s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: flex; align-items: center; gap: 12px; }
+  @media(max-width:768px) { .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -180px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,92,43,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(29,185,84,.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  @media(max-width:900px) { .hero-grid { grid-template-columns: 1fr; } .hero-visual { display: none; } }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,184,48,.12); border: 1px solid rgba(255,184,48,.25); color: var(--amber); font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; padding: 6px 14px; border-radius: 99px; margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(36px,5vw,62px); font-weight: 900; color: var(--white); margin-bottom: 20px; line-height: 1.05; }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero-sub { font-size: 18px; color: rgba(255,255,255,.65); max-width: 480px; margin-bottom: 36px; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); line-height: 1; }
+  .stat-num span { color: var(--amber); }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 2px; }
+  .stat-divider { width: 1px; background: rgba(255,255,255,.12); }
+
+  /* Hero visual */
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-card-main {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius); padding: 28px; backdrop-filter: blur(8px);
+    width: 100%; max-width: 360px;
+  }
+  .hc-label { font-size: 11px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 8px; }
+  .hc-title { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 20px; }
+  .hc-steps { display: flex; flex-direction: column; gap: 12px; }
+  .hc-step { display: flex; align-items: center; gap: 12px; }
+  .hc-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .hc-dot.done { background: var(--green); }
+  .hc-dot.active { background: var(--amber); box-shadow: 0 0 0 3px rgba(255,184,48,.3); }
+  .hc-dot.pending { background: rgba(255,255,255,.25); }
+  .hc-step-text { font-size: 13px; color: rgba(255,255,255,.7); }
+  .hc-step-text.done { color: rgba(255,255,255,.9); }
+  .hc-step-text.active { color: var(--amber); font-weight: 500; }
+  .hc-progress { margin-top: 20px; }
+  .hc-prog-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.45); margin-bottom: 6px; }
+  .hc-prog-bar { height: 4px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+  .hc-prog-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--amber)); border-radius: 99px; width: 60%; }
+  .hero-chip { position: absolute; background: var(--white); border-radius: 12px; padding: 10px 16px; box-shadow: var(--shadow-lg); font-size: 13px; font-family: 'Outfit', sans-serif; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .hero-chip-1 { top: -20px; right: -20px; }
+  .hero-chip-2 { bottom: -20px; left: -20px; }
+  .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+  /* ── CLIENTS STRIP ── */
+  .clients { background: var(--gray1); padding: 28px 0; border-top: 1px solid var(--gray2); border-bottom: 1px solid var(--gray2); }
+  .clients-inner { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center; }
+  .clients-label { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .clients-logos { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .client-logo { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; color: var(--muted); opacity: .6; letter-spacing: .5px; }
+
+  /* ── PROBLEM ── */
+  .problem { padding: 96px 0; background: var(--white); }
+  .problem-header { text-align: center; margin-bottom: 56px; }
+  .problem-header .section-sub { margin: 0 auto; }
+  .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media(max-width:640px) { .problem-grid { grid-template-columns: 1fr; } }
+  .problem-card {
+    border: 1.5px solid var(--gray2);
+    border-radius: var(--radius); padding: 28px;
+    display: flex; gap: 18px;
+    transition: all .2s;
+  }
+  .problem-card:hover { border-color: rgba(255,92,43,.3); box-shadow: var(--shadow); transform: translateY(-3px); }
+  .problem-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,92,43,.08); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .problem-content h4 { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .problem-content p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  .how { padding: 96px 0; background: var(--navy); position: relative; overflow: hidden; }
+  .how::before { content: ''; position: absolute; top: 0; right: 0; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,92,43,.1) 0%, transparent 70%); pointer-events: none; }
+  .how-header { text-align: center; margin-bottom: 64px; }
+  .how-header .section-title { color: var(--white); }
+  .how-header .section-sub { color: rgba(255,255,255,.55); margin: 0 auto; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  @media(max-width:900px) { .steps { grid-template-columns: 1fr; gap: 24px; } .step-connector { display: none; } }
+  .step-item { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12px; position: relative; }
+  .step-item:not(:last-child)::after {
+    content: '→';
+    position: absolute; right: -16px; top: 24px;
+    color: rgba(255,255,255,.25); font-size: 20px;
+  }
+  @media(max-width:900px) { .step-item:not(:last-child)::after { display: none; } }
+  .step-num { width: 52px; height: 52px; border-radius: 99px; background: var(--orange); font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: var(--white); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(255,92,43,.4); }
+  .step-icon { font-size: 24px; margin-bottom: 12px; }
+  .step-name { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .step-desc { font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.55; }
+
+  /* ── SERVICES ── */
+  .services { padding: 96px 0; background: var(--cream); }
+  .services-header { margin-bottom: 56px; }
+  .services-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  @media(max-width:840px) { .services-layout { grid-template-columns: 1fr; } }
+  .services-list { display: flex; flex-direction: column; gap: 16px; }
+  .service-item {
+    background: var(--white); border-radius: var(--radius); padding: 24px;
+    display: flex; gap: 18px; align-items: flex-start;
+    border: 1.5px solid transparent;
+    box-shadow: var(--shadow); transition: all .2s; cursor: default;
+  }
+  .service-item:hover { border-color: var(--orange); transform: translateX(4px); }
+  .service-item.featured { border-color: var(--orange); background: var(--white); }
+  .service-ico { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .service-ico.orange { background: rgba(255,92,43,.1); }
+  .service-ico.green  { background: rgba(29,185,84,.1); }
+  .service-ico.amber  { background: rgba(255,184,48,.1); }
+  .service-ico.navy   { background: rgba(11,31,58,.07); }
+  .service-text h4 { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .service-text p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .services-visual { background: var(--navy); border-radius: 24px; padding: 36px; color: var(--white); }
+  .sv-title { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .sv-sub { font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
+  .route-flow { display: flex; flex-direction: column; gap: 0; }
+  .route-step { display: flex; gap: 14px; }
+  .route-left { display: flex; flex-direction: column; align-items: center; }
+  .route-circle { width: 36px; height: 36px; border-radius: 99px; border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; font-size: 14px; background: rgba(255,92,43,.15); flex-shrink: 0; }
+  .route-line { width: 2px; flex: 1; background: rgba(255,255,255,.1); margin: 4px auto; min-height: 24px; }
+  .route-content { padding-bottom: 24px; }
+  .route-label { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); }
+  .route-detail { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 2px; }
+  .sv-tagline { margin-top: 4px; background: rgba(29,185,84,.15); border: 1px solid rgba(29,185,84,.25); border-radius: 10px; padding: 12px 16px; font-size: 13px; color: #4ade80; font-weight: 500; }
+
+  /* ── PRICING ── */
+  .pricing { padding: 96px 0; background: var(--white); }
+  .pricing-header { text-align: center; margin-bottom: 56px; }
+  .pricing-header .section-sub { margin: 0 auto; }
+  .pricing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  @media(max-width:768px) { .pricing-layout { grid-template-columns: 1fr; } }
+  .pricing-card { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .pc-header { background: var(--navy); padding: 32px; }
+  .pc-header h3 { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .pc-header p { font-size: 14px; color: rgba(255,255,255,.5); }
+  .pc-price { margin-top: 20px; display: flex; align-items: baseline; gap: 4px; }
+  .pc-price .amount { font-family: 'Outfit', sans-serif; font-size: 52px; font-weight: 900; color: var(--white); line-height: 1; }
+  .pc-price .curr { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: var(--amber); }
+  .pc-price .period { font-size: 14px; color: rgba(255,255,255,.45); }
+  .pc-body { background: var(--gray1); padding: 28px; }
+  .pc-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .pc-features li { display: flex; gap: 10px; font-size: 14px; color: var(--text); }
+  .pc-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .pe-card { background: var(--navy); border-radius: 20px; padding: 32px; color: var(--white); box-shadow: var(--shadow-lg); }
+  .pe-card h3 { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  .pe-card .sub { font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
+  .pe-formula { background: rgba(255,184,48,.12); border: 1px solid rgba(255,184,48,.25); border-radius: 12px; padding: 16px; font-family: 'Outfit', sans-serif; font-size: 14px; color: var(--amber); text-align: center; margin-bottom: 24px; }
+  .pe-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .pe-num { background: rgba(255,255,255,.06); border-radius: 10px; padding: 14px; text-align: center; }
+  .pe-num .n { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); }
+  .pe-num .l { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 2px; }
+  .pe-result { background: rgba(29,185,84,.15); border: 1px solid rgba(29,185,84,.3); border-radius: 12px; padding: 16px; text-align: center; }
+  .pe-result .big { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 900; color: #4ade80; }
+  .pe-result .lbl { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 2px; }
+  .pe-states { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 16px; }
+  .pe-state { border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 11px; font-family: 'Outfit', sans-serif; font-weight: 600; }
+  .pe-state.red { background: rgba(239,68,68,.15); color: #f87171; }
+  .pe-state.yellow { background: rgba(255,184,48,.15); color: var(--amber); }
+  .pe-state.green { background: rgba(29,185,84,.15); color: #4ade80; }
+
+  /* ── ABOUT ── */
+  .about { padding: 96px 0; background: var(--gray1); }
+  .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  @media(max-width:768px) { .about-layout { grid-template-columns: 1fr; } }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .value-card { background: var(--white); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .value-card h5 { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .value-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .mv-block { margin-bottom: 24px; }
+  .mv-label { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .mv-text { font-size: 15px; color: var(--text); line-height: 1.7; }
+  .team-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 28px; }
+  .team-card { background: var(--white); border-radius: 14px; padding: 18px; display: flex; gap: 14px; align-items: center; box-shadow: var(--shadow); }
+  .team-avatar { width: 42px; height: 42px; border-radius: 99px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; color: var(--white); flex-shrink: 0; }
+  .team-info h5 { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .team-info span { font-size: 11px; color: var(--muted); }
+
+  /* ── PROMOTION ── */
+  .promo { padding: 80px 0; background: var(--white); }
+  .promo-header { text-align: center; margin-bottom: 48px; }
+  .promo-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  @media(max-width:840px) { .promo-grid { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:480px) { .promo-grid { grid-template-columns: 1fr; } }
+  .promo-card { border-radius: 16px; padding: 28px 20px; text-align: center; border: 1.5px solid var(--gray2); transition: all .2s; }
+  .promo-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .promo-icon { font-size: 32px; margin-bottom: 12px; }
+  .promo-card h4 { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .promo-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── CTA ── */
+  .cta-section { padding: 96px 0; background: var(--navy); position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(255,92,43,.15) 0%, transparent 65%); pointer-events: none; }
+  .cta-inner { text-align: center; position: relative; }
+  .cta-inner h2 { font-size: clamp(30px,4vw,52px); font-weight: 900; color: var(--white); margin-bottom: 16px; }
+  .cta-inner h2 em { font-style: normal; color: var(--orange); }
+  .cta-inner p { font-size: 17px; color: rgba(255,255,255,.55); max-width: 500px; margin: 0 auto 40px; line-height: 1.7; }
+  .cta-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .cta-input { flex: 1; min-width: 220px; padding: 14px 20px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 15px; outline: none; transition: border-color .15s; }
+  .cta-input::placeholder { color: rgba(255,255,255,.35); }
+  .cta-input:focus { border-color: var(--orange); }
+  .cta-trust { display: flex; gap: 24px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+  .cta-trust span { font-size: 13px; color: rgba(255,255,255,.4); display: flex; align-items: center; gap: 6px; }
+
+  /* ── FOOTER ── */
+  footer { background: #050E1C; padding: 56px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  @media(max-width:768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,.4); line-height: 1.7; margin-top: 12px; max-width: 280px; }
+  .footer-col h5 { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 16px; letter-spacing: .5px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.4); text-decoration: none; transition: color .15s; }
+  .footer-col ul li a:hover { color: rgba(255,255,255,.8); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 12px; }
+  .footer-bottom span { font-size: 13px; color: rgba(255,255,255,.3); }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; transition: background .15s; }
+  .social-btn:hover { background: var(--orange); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .hero-content > * { animation: fadeUp .6s ease forwards; opacity: 0; }
+  .hero-badge { animation-delay: .1s; }
+  .hero h1 { animation-delay: .2s; }
+  .hero-sub { animation-delay: .3s; }
+  .hero-actions { animation-delay: .4s; }
+  .hero-stats { animation-delay: .5s; }
+  .hero-visual { animation: fadeUp .7s .3s ease forwards; opacity: 0; }
+
+  /* ── PLAN MENSUAL (DIFERENCIADOR) ── */
+  .plan { padding: 96px 0; background: var(--white); }
+  .plan-header { text-align: center; margin-bottom: 56px; }
+  .plan-header .section-sub { margin: 0 auto; }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+  @media(max-width:840px) { .plan-grid { grid-template-columns: 1fr; } }
+  .plan-card {
+    border: 1.5px solid var(--gray2);
+    border-radius: 16px;
+    padding: 26px 22px;
+    background: var(--gray1);
+    box-shadow: var(--shadow);
+    transition: all .2s;
+  }
+  .plan-card:hover { border-color: rgba(255,92,43,.35); transform: translateY(-3px); }
+  .plan-ico { font-size: 28px; margin-bottom: 10px; }
+  .plan-card h4 { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .plan-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .plan-cta { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .plan-note { font-size: 13px; color: var(--muted); text-align: center; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">📦</div>
+      <span class="nav-logo-text">Compra<span>Ya</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#plan-mensual">Plan mensual</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#nosotros">Nosotros</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-primary" style="padding:10px 22px;font-size:14px;">Cotizar envío</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">🚀 Courier B2B + Plan mensual de reabastecimiento</div>
+        <h1>Importa desde <em>Amazon</em> a Guatemala sin complicarte</h1>
+        <p class="hero-sub">Gestionamos todo: compra, aduana, tracking y entrega final. Tú te enfocas en tu negocio — nosotros nos encargamos del proceso.</p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar cotización →</a>
+          <a href="#como-funciona" class="btn btn-outline">Ver cómo funciona</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">15<span>+</span></span>
+            <span class="stat-label">Envíos / mes</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">Q<span>350</span></span>
+            <span class="stat-label">Precio por envío</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">100<span>%</span></span>
+            <span class="stat-label">Digital</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hc-label">Pedido #CY-0042 · En proceso</div>
+          <div class="hc-title">Importación desde Amazon EE.UU.</div>
+          <div class="hc-steps">
+            <div class="hc-step"><div class="hc-dot done"></div><span class="hc-step-text done">✓ Compra confirmada en EE.UU.</span></div>
+            <div class="hc-step"><div class="hc-dot done"></div><span class="hc-step-text done">✓ Paquete recibido en Miami</span></div>
+            <div class="hc-step"><div class="hc-dot active"></div><span class="hc-step-text active">→ En tránsito hacia Guatemala</span></div>
+            <div class="hc-step"><div class="hc-dot pending"></div><span class="hc-step-text">Gestión aduanera</span></div>
+            <div class="hc-step"><div class="hc-dot pending"></div><span class="hc-step-text">Entrega en tu dirección</span></div>
+          </div>
+          <div class="hc-progress">
+            <div class="hc-prog-label"><span>Progreso del envío</span><span>60%</span></div>
+            <div class="hc-prog-bar"><div class="hc-prog-fill"></div></div>
+          </div>
+        </div>
+        <div class="hero-chip hero-chip-1"><div class="chip-dot"></div>Aduana gestionada</div>
+        <div class="hero-chip hero-chip-2">🇬🇹 Entrega en Guatemala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS STRIP -->
+<div class="clients">
+  <div class="container">
+    <div class="clients-inner">
+      <span class="clients-label">Importamos para negocios como:</span>
+      <div class="clients-logos">
+        <span class="client-logo">Tiendas Online</span>
+        <span class="client-logo">E-commerce</span>
+        <span class="client-logo">Distribuidoras</span>
+        <span class="client-logo">Importadoras</span>
+        <span class="client-logo">Revendedores</span>
+        <span class="client-logo">Emprendedores</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problema">
+  <div class="container">
+    <div class="problem-header">
+      <div class="section-eyebrow">El problema</div>
+      <h2 class="section-title">Importar no debería ser tan complicado</h2>
+      <p class="section-sub">Muchas PyMEs guatemaltecas quieren comprar en Amazon, pero por lo complicado del proceso en la competencia los frena.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🌀</div>
+        <div class="problem-content">
+          <h4>No saben cómo funciona la aduana</h4>
+          <p>Documentos incorrectos, clasificaciones arancelarias equivocadas y procesos que nadie explica con claridad generan retrasos de semanas.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">⏰</div>
+        <div class="problem-content">
+          <h4>Retrasos sin información</h4>
+          <p>El paquete se pierde en el proceso y el cliente no sabe si está en Miami, en aduana o en camino. Cero visibilidad, mucha incertidumbre.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💸</div>
+        <div class="problem-content">
+          <h4>Costos inesperados al final</h4>
+          <p>IVA, aranceles, almacenaje y cargos extra aparecen después de que el cliente ya pagó. Eso arruina el presupuesto y la confianza.</p>
+        </div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📱</div>
+        <div class="problem-content">
+          <h4>Sin seguimiento confiable</h4>
+          <p>Una vez enviado el pedido, el cliente pierde el rastro. No hay tracking claro ni comunicación proactiva cuando algo cambia.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;padding:32px 24px;background:linear-gradient(135deg,rgba(255,92,43,.06),rgba(255,184,48,.06));border-radius:20px;border:1.5px solid rgba(255,92,43,.15);">
+      <p style="font-size:13px;font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;">La solución</p>
+      <h3 style="font-family:'Outfit',sans-serif;font-size:clamp(22px,3vw,32px);font-weight:800;color:var(--navy);max-width:600px;margin:0 auto;line-height:1.2;">Esos problemas son exactamente los que <span style="color:var(--orange);">CompraYa</span> resuelve.</h3>
+      <p style="font-size:16px;color:var(--muted);margin-top:14px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.65;">Un solo servicio que cubre todo el proceso de importación, de principio a fin, sin que el cliente tenga que aprender nada de aduana.</p>
+      <a href="#como-funciona" style="display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;padding:13px 28px;border-radius:99px;background:var(--orange);color:#fff;text-decoration:none;box-shadow:0 4px 20px rgba(255,92,43,.3);transition:all .2s;">Ver cómo funciona →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div class="how-header">
+      <div class="section-eyebrow" style="color:var(--amber)">El proceso</div>
+      <h2 class="section-title">5 pasos para que tu pedido llegue a Guatemala</h2>
+      <p class="section-sub">Desde que solicitas el servicio hasta que tienes el paquete en mano. Sin complicaciones.</p>
+    </div>
+    <div class="steps">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-icon">🛒</div>
+        <div class="step-name">Solicitud</div>
+        <div class="step-desc">El cliente registra su pedido y lo paga desde la plataforma web.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-icon">📦</div>
+        <div class="step-name">Recepción EE.UU.</div>
+        <div class="step-desc">Compramos o recibimos el producto en nuestra dirección en Miami.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-icon">✈️</div>
+        <div class="step-name">Transporte</div>
+        <div class="step-desc">El paquete viaja desde EE.UU. hacia Guatemala con nuestro operador CPX.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-icon">🛃</div>
+        <div class="step-name">Aduana</div>
+        <div class="step-desc">Gestionamos todo el trámite aduanero y la nacionalización del paquete.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-icon">🚚</div>
+        <div class="step-name">Entrega final</div>
+        <div class="step-desc">Entregamos en la dirección del cliente con factura electrónica inmediata.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-eyebrow">Lo que incluye</div>
+      <h2 class="section-title">Un servicio completo, de principio a fin</h2>
+      <p class="section-sub">No vendemos solo transporte. Vendemos tranquilidad. Todo el proceso en un solo proveedor.</p>
+    </div>
+    <div class="services-layout">
+      <div class="services-list">
+        <div class="service-item featured">
+          <div class="service-ico orange">📋</div>
+          <div class="service-text">
+            <h4>Gestión completa del envío</h4>
+            <p>Recepción en EE.UU., consolidación, importación, aduana y entrega final en Guatemala. Sin que el cliente tenga que hacer nada.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-ico green">🛃</div>
+          <div class="service-text">
+            <h4>Asesoría aduanera incluida</h4>
+            <p>Revisamos documentos previos para reducir retrasos. Guía de requisitos y validación antes de que el paquete salga.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-ico amber">📍</div>
+          <div class="service-text">
+            <h4>Tracking por etapas</h4>
+            <p>El cliente sabe en tiempo real en qué paso está su pedido. Sin llamar a nadie, sin esperar respuestas.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-ico navy">🧾</div>
+          <div class="service-text">
+            <h4>Facturación automática</h4>
+            <p>Operación formal y documentada. El cliente descarga su factura electrónica y comprobantes desde su cuenta.</p>
+          </div>
+        </div>
+              <div class="service-item">
+          <div class="service-ico green">📅</div>
+          <div class="service-text">
+            <h4>Plan mensual por suscripción</h4>
+            <p>Reabastecimiento programado (1–2 consolidaciones al mes) con tarifas preferenciales y fechas fijas para que planifiques tu inventario.</p>
+          </div>
+        </div>
+</div>
+      <div class="services-visual">
+        <div class="sv-title">Ruta de cada envío</div>
+        <div class="sv-sub">Así viaja tu paquete de EE.UU. a Guatemala</div>
+        <div class="route-flow">
+          <div class="route-step">
+            <div class="route-left"><div class="route-circle">🇺🇸</div><div class="route-line"></div></div>
+            <div class="route-content"><div class="route-label">Amazon / EE.UU.</div><div class="route-detail">Compra o recepción en Miami</div></div>
+          </div>
+          <div class="route-step">
+            <div class="route-left"><div class="route-circle">✈️</div><div class="route-line"></div></div>
+            <div class="route-content"><div class="route-label">Operador CPX</div><div class="route-detail">Transporte internacional hacia Guatemala</div></div>
+          </div>
+          <div class="route-step">
+            <div class="route-left"><div class="route-circle">🛃</div><div class="route-line"></div></div>
+            <div class="route-content"><div class="route-label">Aduana Guatemala</div><div class="route-detail">Trámite de importación y nacionalización</div></div>
+          </div>
+          <div class="route-step">
+            <div class="route-left"><div class="route-circle">🇬🇹</div></div>
+            <div class="route-content"><div class="route-label">Empresa cliente</div><div class="route-detail">Entrega en tu dirección con factura</div></div>
+          </div>
+        </div>
+        <div class="sv-tagline">✓ Tiempo estimado: 15 a 20 días hábiles con seguimiento en cada etapa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PLAN MENSUAL (DIFERENCIADOR) -->
+<section class="plan" id="plan-mensual">
+  <div class="container">
+    <div class="plan-header">
+      <div class="section-eyebrow">Diferenciador</div>
+      <h2 class="section-title">Plan de reabastecimiento mensual por suscripción</h2>
+      <p class="section-sub">Diseñado para PyMEs que importan inventario de forma recurrente. Menos improvisación, más control y fechas predecibles.</p>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-ico">🗓️</div>
+        <h4>Consolidaciones fijas</h4>
+        <p>1–2 envíos consolidados al mes. Tú envías tus links/pedidos y nosotros los reunimos en Miami.</p>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-ico">📦</div>
+        <h4>Mejor tarifa por volumen</h4>
+        <p>Tarifa preferencial por libra y descuentos por recurrencia. Ideal para reventa y e-commerce.</p>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-ico">📊</div>
+        <h4>Reporte mensual</h4>
+        <p>Resumen de libras, costos y tiempos para que tomes decisiones y planifiques compras e inventario.</p>
+      </div>
+    </div>
+
+    <div class="plan-cta">
+      <a href="#contacto" class="btn btn-primary">Quiero el plan mensual →</a>
+      <span class="plan-note">Perfecto para negocios que importan cada mes y quieren un proceso repetible.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="precios">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="section-eyebrow">Precios</div>
+      <h2 class="section-title">Cotización clara desde el inicio</h2>
+      <p class="section-sub">IVA y aranceles incluidos desde la primera cotización. Sin sorpresas en la segunda factura.</p>
+    </div>
+    <div class="pricing-layout">
+      <div class="pricing-card">
+        <div class="pc-header">
+          <h3>Envío estándar</h3>
+          <p>Por paquete hacia Guatemala</p>
+          <div class="pc-price">
+            <span class="pc-price curr">Q</span>
+            <span class="pc-price amount">350</span>
+            <span class="pc-price period">/envío</span>
+          </div>
+        </div>
+        <div class="pc-body">
+          <ul class="pc-features">
+            <li>Gestión completa del envío EE.UU. → Guatemala</li>
+            <li>Asesoría aduanera básica incluida</li>
+            <li>Tracking por etapas en tiempo real</li>
+            <li>Facturación electrónica automática</li>
+            <li>Plan de contingencia ante incidencias</li>
+            <li>Descuentos por volumen disponibles</li>
+          </ul>
+          <a href="#contacto" class="btn btn-navy" style="width:100%;justify-content:center;margin-top:24px;">Solicitar cotización →</a>
+        </div>
+      </div>
+      <div class="pe-card">
+        <h3>Punto de equilibrio</h3>
+        <div class="sub">¿Cuánto hay que vender para no perder?</div>
+        <div class="pe-formula">PE = Costos Fijos ÷ (Precio − Costo Variable)</div>
+        <div class="pe-numbers">
+          <div class="pe-num"><div class="n">Q3,000</div><div class="l">Costos fijos/mes</div></div>
+          <div class="pe-num"><div class="n">Q150</div><div class="l">Costo por envío</div></div>
+          <div class="pe-num"><div class="n">Q350</div><div class="l">Precio por envío</div></div>
+        </div>
+        <div class="pe-result">
+          <div class="big">15 envíos/mes</div>
+          <div class="lbl">Punto de equilibrio del negocio</div>
+        </div>
+        <div class="pe-states">
+          <div class="pe-state red">× Menos de 15<br>Pérdida</div>
+          <div class="pe-state yellow">= Exactamente 15<br>Punto cero</div>
+          <div class="pe-state green">✓ Tu paquete No16 totalmete gratis (aplica restriciones)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOTION CHANNELS -->
+<section class="promo" id="canales">
+  <div class="container">
+    <div class="promo-header">
+      <div class="section-eyebrow">Cómo nos damos a conocer</div>
+      <h2 class="section-title">Presencia donde están tus clientes</h2>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <div class="promo-icon">📱</div>
+        <h4>Redes sociales</h4>
+        <p>Facebook, Instagram y TikTok con anuncios dirigidos a dueños de negocio guatemaltecos.</p>
+      </div>
+      <div class="promo-card">
+        <div class="promo-icon">🔍</div>
+        <h4>Google My Business</h4>
+        <p>Aparecemos cuando alguien busca "importar desde Amazon Guatemala".</p>
+      </div>
+      <div class="promo-card">
+        <div class="promo-icon">📧</div>
+        <h4>Email marketing</h4>
+        <p>Campañas directas a micro y medianas empresas con necesidad de importar.</p>
+      </div>
+      <div class="promo-card">
+        <div class="promo-icon">🤝</div>
+        <h4>Ferias empresariales</h4>
+        <p>Presencia en eventos donde los clientes pueden preguntar y ver el servicio en acción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-layout">
+      <div>
+        <div class="section-eyebrow">Quiénes somos</div>
+        <h2 class="section-title">CompraYa – Courier B2B</h2>
+        <div class="mv-block">
+          <div class="mv-label">Misión</div>
+          <div class="mv-text">Brindar un servicio de courier confiable y eficiente para micro y medianas empresas en Guatemala, facilitando la importación desde EE.UU. mediante tecnología, asesoría y seguimiento personalizado.</div>
+        </div>
+        <div class="mv-block">
+          <div class="mv-label">Visión</div>
+          <div class="mv-text">Ser la empresa líder en Guatemala en servicios de courier B2B, reconocida por facilitar importaciones con soluciones tecnológicas y atención personalizada.</div>
+        </div>
+        <div class="values-grid">
+          <div class="value-card"><h5>Responsabilidad</h5><p>Cumplimos con procesos, tiempos y atención al cliente.</p></div>
+          <div class="value-card"><h5>Transparencia</h5><p>Costos, tiempos y estado del pedido siempre claros.</p></div>
+          <div class="value-card"><h5>Innovación</h5><p>Plataforma .NET con automatización de procesos.</p></div>
+          <div class="value-card"><h5>Compromiso</h5><p>Acompañamos al cliente durante todo el proceso.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-eyebrow">Equipo No. 6 — UMG Guatemala</div>
+        <h3 style="font-family:'Outfit';font-size:26px;font-weight:800;color:var(--navy);margin-bottom:8px;">El equipo detrás del proyecto</h3>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:8px;">Facultad de Ingeniería en Sistemas · Curso: Emprendedores de Negocios · Dra. Erzi Espinoza</p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">JL</div>
+            <div class="team-info"><h5>Jhony López Somoza</h5><span>Carné: 0900-22-1410</span></div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">DG</div>
+            <div class="team-info"><h5>Diego González Fernández</h5><span>Carné: 0900-21-15016</span></div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">WO</div>
+            <div class="team-info"><h5>Wilson Oliva Garrido</h5><span>Carné: 0900-24-1823</span></div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">EA</div>
+            <div class="team-info"><h5>Eduardo Álvarez Santos</h5><span>Carné: 0900-020-3897</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-eyebrow" style="color:var(--amber);">Empieza hoy</div>
+      <h2>¿Listo para importar <em>sin complicarte</em>?</h2>
+      <p>Déjanos tu correo y te enviamos una cotización en menos de 24 horas.</p>
+      <div class="cta-form">
+        <input class="cta-input" type="email" placeholder="Tu correo empresarial">
+        <button class="btn btn-primary">Cotizar gratis →</button>
+      </div>
+      <div class="cta-trust">
+        <span>✓ Sin compromiso</span>
+        <span>✓ Cotización en 24 horas</span>
+        <span>✓ IVA y aranceles incluidos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;">📦</div>
+          <span style="font-family:'Outfit';font-weight:800;font-size:18px;color:var(--white);">Compra<span style="color:var(--amber);">Ya</span></span>
+        </div>
+        <p>Courier B2B especializado en importaciones desde EE.UU. hacia Guatemala para micro y medianas empresas.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#">Envío estándar</a></li>
+          <li><a href="#">Asesoría aduanera</a></li>
+          <li><a href="#">Tracking en vivo</a></li>
+          <li><a href="#">Plan mensual</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Cómo funciona</a></li>
+          <li><a href="#">Precios</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="#">WhatsApp empresarial</a></li>
+          <li><a href="#">correo@compraya.gt</a></li>
+          <li><a href="#">Ciudad de Guatemala</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CompraYa · Equipo No. 6 · UMG Guatemala · Proyecto académico</span>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">📸</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
 </html>
+
